@@ -2,6 +2,7 @@
 const config = {
   output: "standalone",
   poweredByHeader: false,
+  devIndicators: false,
   reactStrictMode: true,
   trailingSlash: true,
   experimental: { proxyClientMaxBodySize: "6mb" },
