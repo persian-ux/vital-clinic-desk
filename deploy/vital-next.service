@@ -1,0 +1,22 @@
+[Unit]
+Description=Vital ClinicDesk Next.js frontend
+After=network.target vital-web.service
+[Service]
+Type=simple
+User=vital
+Group=vital
+WorkingDirectory=/srv/vital/Vital-ClinicDesk/frontend
+EnvironmentFile=/etc/vital/frontend.env
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+ExecStart=/usr/bin/node scripts/start-production.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/vital/Vital-ClinicDesk/frontend/.next
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,1 @@
+{% load clinic_tags %}<div class="pagination"><span>{{ page.paginator.count }} records · Page {{ page.number }} of {{ page.paginator.num_pages }}</span><div>{% if page.has_previous %}<a href="{% page_url page.previous_page_number %}">← Previous</a>{% endif %}{% if page.has_next %}<a href="{% page_url page.next_page_number %}">Next →</a>{% endif %}</div></div>

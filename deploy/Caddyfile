@@ -1,0 +1,8 @@
+{$DOMAIN} {
+    header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    @private path /.env* /private_media/* /media/* /backups/* /.run/*
+    respond @private 404
+    reverse_proxy frontend:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}

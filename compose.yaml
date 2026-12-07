@@ -1,0 +1,81 @@
+# Production topology. Set deploy/compose.env and deploy/backend.env first.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: vital_clinic
+      MYSQL_USER: vital_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD}
+    volumes: ["mysql_data:/var/lib/mysql"]
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  backend:
+    build: .
+    env_file: deploy/backend.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: vital_clinic
+      DB_USER: vital_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      TRUST_PROXY: "True"
+      TRUSTED_PROXY_IPS: "172.30.23.10"
+    volumes: ["private_media:/app/private_media"]
+    networks: [application, database]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["python", "manage.py", "process_notifications"]
+    env_file: deploy/backend.env
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: vital_clinic
+      DB_USER: vital_app
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    networks: [application, database]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: unless-stopped
+  frontend:
+    build: frontend
+    environment:
+      BACKEND_ORIGIN: http://backend:8000
+      APP_ORIGIN: https://${DOMAIN:?Set DOMAIN}
+      TRUST_PROXY: "true"
+    networks:
+      application:
+        ipv4_address: 172.30.23.10
+    depends_on: [backend]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [application]
+    depends_on: [frontend]
+    restart: unless-stopped
+networks:
+  application:
+    ipam:
+      config: [{subnet: 172.30.23.0/24}]
+  database:
+    internal: true
+volumes:
+  mysql_data:
+  private_media:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,94 @@
+{
+  "review_date": "2026-10-16",
+  "backend": {
+    "passed": 100,
+    "skipped": 0,
+    "duration_seconds": 101.79,
+    "engine": "MySQL 8.0.46"
+  },
+  "browser": {
+    "passed": 8,
+    "skipped": 0,
+    "flaky": 0,
+    "duration_ms": 140427.747,
+    "cases": [
+      {
+        "name": "production login and workspace screens, headers, and responsive navigation",
+        "passed": true,
+        "duration_ms": 26180
+      },
+      {
+        "name": "patient creation, escaping XSS, validation, search and form updates",
+        "passed": true,
+        "duration_ms": 7553
+      },
+      {
+        "name": "available slots, booking, invoice payment, PDF, CSV and XLSX downloads",
+        "passed": true,
+        "duration_ms": 25675
+      },
+      {
+        "name": "import preview and commit retains atomic workflow",
+        "passed": true,
+        "duration_ms": 7550
+      },
+      {
+        "name": "public booking, CareBot and secure link management",
+        "passed": true,
+        "duration_ms": 13568
+      },
+      {
+        "name": "cross-clinic access, role restrictions and CSRF reject hostile requests",
+        "passed": true,
+        "duration_ms": 13433
+      },
+      {
+        "name": "doctor can read authorised encounters and rejects a disguised upload",
+        "passed": true,
+        "duration_ms": 8200
+      },
+      {
+        "name": "MFA enrolment, one-time recovery login and replay rejection in browser",
+        "passed": true,
+        "duration_ms": 33191
+      }
+    ]
+  },
+  "frontend_unit": {
+    "passed": 1
+  },
+  "production_build": "passed",
+  "production_check": {
+    "errors": 0,
+    "warnings": [
+      "security.W021: HSTS preload intentionally disabled"
+    ]
+  },
+  "dependency_audits": {
+    "python_pins": 25,
+    "python_known_advisories": 0,
+    "npm_known_advisories": 0
+  },
+  "scope": "Isolated fictional data; see TEST_REPORT.md for exclusions.",
+  "fresh_extraction": {
+    "integrity": true,
+    "manifest": true,
+    "source_syntax": true,
+    "private_data_excluded": true,
+    "npm_ci": true,
+    "production_build": true
+  },
+  "local_launcher": {
+    "platform": "Linux",
+    "development_hydration": true,
+    "login": true,
+    "worker_heartbeat": true,
+    "shutdown_ports_closed": true
+  },
+  "launcher_update_2026_10_17": {
+    "focused_tests_passed": 8,
+    "actual_npm_and_next_cli": true,
+    "linux_launcher_login_database_worker_shutdown": true,
+    "native_windows_executed": false
+  }
+}

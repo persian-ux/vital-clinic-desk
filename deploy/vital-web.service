@@ -1,0 +1,28 @@
+[Unit]
+Description=Vital ClinicDesk web application
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=vital
+Group=vital
+WorkingDirectory=/srv/vital/Vital-ClinicDesk
+EnvironmentFile=/etc/vital/vital.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/vital/Vital-ClinicDesk/.venv/bin/gunicorn --config deploy/gunicorn.conf.py config.wsgi:application
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/vital/Vital-ClinicDesk/private_media /srv/vital/Vital-ClinicDesk/.run
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
+

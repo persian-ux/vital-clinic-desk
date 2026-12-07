@@ -1,0 +1,16 @@
+Next.js release extraction review — 16 October 2026
+
+PASS: ZIP extracted into a fresh temporary directory with safe relative paths.
+PASS: Archive CRC/integrity and every SHA256 manifest entry verified.
+PASS: No local environment secrets, demo credentials, database files, uploads,
+      node_modules, build output, test screenshots, runtime or backup folders.
+PASS: Extracted Python source parsed successfully.
+PASS: package.json direct/dev dependencies match the delivered lockfile.
+PASS: npm ci --include=dev completed from extracted source without local settings.
+PASS: npm run build completed from that fresh install (Next.js 16.4.2).
+PASS: Original MySQL models/migrations and core business service files unchanged.
+
+The final package is rechecked by scripts/package_release.py after documentation
+updates. The fresh build covers frontend application source; the localhost
+launcher, development hydration, login, worker heartbeat and Ctrl+C cleanup were
+also exercised separately on Linux. Native Windows execution remains untested.

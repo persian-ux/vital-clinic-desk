@@ -1,0 +1,18 @@
+{
+  "checks_passed": 9,
+  "checks": [
+    "Staff login with browser CSRF and responsive desktop dashboard",
+    "Menu collapse preference persists and toggling preserves form values",
+    "Tablet/phone layout, drawer Escape, focus and inert navigation",
+    "Nine authenticated operational pages render without overflow",
+    "English/Urdu local CareBot FAQs and a saved reception handover",
+    "Live slot lookup and public booking request submission",
+    "Reception confirmation persists; appointment and invoice PDFs download",
+    "Static-only cache and offline fallback with simulated worker network failure",
+    "No JavaScript page errors"
+  ],
+  "javascript_errors": [],
+  "browser": "Chromium via Playwright",
+  "base_url": "http://127.0.0.1:5000",
+  "record_scope": "Fictional vital-demo only"
+}

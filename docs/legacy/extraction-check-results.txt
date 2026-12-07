@@ -1,0 +1,11 @@
+Fresh source archive extraction — 2026-10-03
+PASS: ZIP integrity and each SHA256 manifest entry.
+PASS: No pre-existing .env, passwords, virtualenv or database included.
+PASS: Python compilation from the extracted directory.
+PASS: All migrations on a newly created, separately scoped real MySQL database.
+PASS: Django system check, zero issues.
+PASS: Seed twice: exactly 2 clinics, 24 patients, 32 appointments, 8 invoices and 12 users.
+PASS: Preview notification worker and read-only reconciliation.
+PASS: 15 authenticated/public page responses from extracted code.
+Runtime: CPython 3.14.7, Django 5.2.17, MySQL 8.0.46, Linux.
+This uses the already installed pinned interpreter/dependencies; native Windows setup is not claimed.
