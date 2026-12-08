@@ -4,6 +4,22 @@ This release needs a Node server, a Python server, MySQL, persistent private att
 
 The production build and local browser workflows were exercised. Docker images, systemd units, your DNS/TLS and a real hosting provider were not executed in this review. Validate the selected deployment in staging before admitting real records.
 
+## Vercel frontend-only deployment
+
+Vercel can host the Next.js frontend, but this is not a complete clinic deployment. Django, MySQL, persistent private attachment storage and the notification worker must run on separate infrastructure. Until Django is deployed, the frontend can build and render, but clinic API requests will fail with a server-unavailable response.
+
+1. Import the repository into Vercel and set **Root Directory** to `frontend`. Use the detected Next.js framework settings and Node.js 22 or newer.
+2. After choosing the production domain, add the following server-side environment variable in the Vercel project settings for **Production**:
+
+   | Variable | Value |
+   |---|---|
+   | `APP_ORIGIN` | The exact public origin, e.g. `https://clinic.example.com` (no path) |
+
+   Redeploy after changing environment variables. Do not add a dummy or localhost `BACKEND_ORIGIN`; it must be set to the HTTPS origin of a deployed Django service before clinic API requests can work.
+3. When Django is available, set `BACKEND_ORIGIN` in Vercel to its reachable origin, then configure Django `PUBLIC_BASE_URL`, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` for the same public frontend origin. Keep the database, private files and worker on infrastructure designed for persistent state.
+
+This repository is not linked to a Vercel project, so its environment variables must be entered in Vercel's project settings. Do not expose server variables with a `NEXT_PUBLIC_` prefix.
+
 ## Keep the public origin consistent
 
 For a domain such as `clinic.example.com`, use:
